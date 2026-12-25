@@ -1,0 +1,30 @@
+# Google AI / Gemini 域名 —— 收编自 LingJingMaster/Shadowrocket-Rules 的 Google.list 头部 AI 区块
+# 逐条核对自其原文 (来源 blackmatrix7 + iab0x00/ProxyRules), 非整表拷贝(其706条只取AI区块28条)
+# 注: Synlence Google.list 已涵盖 google.com/googleapis.com 后缀, 本表是冗余双保险, 保证新AI域名先进美国
+# > AI Studio
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN,aistudio.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+# > Antigravity
+DOMAIN,antigravity.google
+DOMAIN,antigravity-unleash.goog
+# > DeepMind
+DOMAIN-SUFFIX,deepmind.google
+# > Gemini
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN,ai.google.dev
+DOMAIN,bard.google.com
+DOMAIN,gemini.google.com
+# > NotebookLM
+DOMAIN-KEYWORD,notebooklm.google
+# > Search Labs
+DOMAIN-KEYWORD,labs.google
+DOMAIN,voice.telephony.goog
+# Synlence 独缺但属Google AI/基础设施 (LingJing独有项中剔除gvt/yt类与泛关键词, 只留明确AI/谷歌域):
+DOMAIN-SUFFIX,blog.google
+DOMAIN-SUFFIX,pki.goog
+DOMAIN-SUFFIX,registry.google

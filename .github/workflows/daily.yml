@@ -1,0 +1,35 @@
+name: daily-ad-and-check
+# 频率: 每天 UTC 00:30 (北京时间 08:30, johnshall 每日 08:00 更新之后)
+# 做什么: 剥离生成 ad.list -> 跑 check.py 穷举验证 -> 有变化才提交推送
+# 不做什么: 不碰 shadowrocket.conf / gemini.list (薄层手维护), 不管上游 Google/YT/China (设备端直引每日跟随)
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Regenerate ad.list from johnshall
+        run: python3 scripts/make_ad.py
+      - name: Verify classification (blocks publish on failure)
+        run: python3 check.py
+      - name: Commit ad.list if changed
+        run: |
+          if git diff --quiet -- ad.list; then
+            echo "ad.list unchanged"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ad.list
+            git commit -m "chore: daily ad.list from johnshall ($(date -u +%F))"
+            git push
+          fi
